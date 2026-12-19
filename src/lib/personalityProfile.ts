@@ -12,9 +12,6 @@ export interface PersonalityProfile {
   mbtiType: string;
   variant: "A" | "T" | "";
   careerStrengths: string[];
-  bigFive: { O: number; C: number; E: number; A: number; N: number };
-  enneagramType: string;
-  discStyle: string;
   zodiacAnimal: string;
   zodiacElement: string;
   sunSign: string;
@@ -24,7 +21,6 @@ export interface PersonalityProfile {
   taskDislikes: string[];
   ageRange: string;
   gender: string;
-  race: string;
   /**
    * Which optional preference fields the user has actually opted into (ids:
    * "workEnv", "orgStructure", "targetEdu", "taskDislikes", "demoAge",
@@ -50,9 +46,6 @@ export const EMPTY_PERSONALITY_PROFILE: PersonalityProfile = {
   mbtiType: "",
   variant: "",
   careerStrengths: [],
-  bigFive: { O: 50, C: 50, E: 50, A: 50, N: 50 },
-  enneagramType: "",
-  discStyle: "",
   zodiacAnimal: "",
   zodiacElement: "",
   sunSign: "",
@@ -62,7 +55,6 @@ export const EMPTY_PERSONALITY_PROFILE: PersonalityProfile = {
   taskDislikes: [],
   ageRange: "",
   gender: "",
-  race: "",
   optionalEnabled: [],
   enabledAssessments: [...ASSESSMENT_IDS],
 };
@@ -74,7 +66,6 @@ function cloneProfile(profile: PersonalityProfile): PersonalityProfile {
   return {
     ...profile,
     careerStrengths: [...(profile.careerStrengths ?? [])],
-    bigFive: { ...profile.bigFive },
     taskDislikes: [...profile.taskDislikes],
     optionalEnabled: [...(profile.optionalEnabled ?? [])],
     // Older stored profiles (saved before this field existed) won't have it —
