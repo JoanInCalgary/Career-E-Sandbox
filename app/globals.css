@@ -39,7 +39,7 @@ h3, h4, h5, h6 {
   line-height: 1.25;
 }
 
-/* ── Range sliders (Big Five traits, Target Education level) ─────────────────
+/* ── Range sliders (Target Education level) ─────────────────
    The browser-default track is a pale grey that nearly disappears against
    the cream (#fdf9f8) background. Style it explicitly for visible contrast
    in every browser, rather than relying on accent-color alone. */
