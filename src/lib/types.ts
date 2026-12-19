@@ -28,7 +28,7 @@ export interface FullAssessmentPayload {
   /** Which optional field blocks are enabled by the user */
   enabledOptional: string[];
   /**
-   * Which assessment frameworks (mbti, bigfive, ennea, disc,
+   * Which assessment frameworks (mbti, 
    * zodiac, astro, 
    * strengths) the user wants factored into their matches. Lets users
    * freely toggle individual assessments on/off without clearing their
@@ -56,8 +56,7 @@ export function getEnabledAssessmentIds(payload: FullAssessmentPayload): Set<str
  * Counts how many enabled assessment frameworks actually have data filled
  * in. Mirrors the "is this framework included in the prompt" logic in
  * careerAgent.ts's buildUserPrompt, so the client-side gate and the
- * server-side prompt agree on what counts as "filled". Big Five always
- * counts once enabled since its sliders never have an empty state.
+ * server-side prompt agree on what counts as "filled". 
  */
 export function countFilledAssessments(payload: FullAssessmentPayload): number {
   const enabled = getEnabledAssessmentIds(payload);
