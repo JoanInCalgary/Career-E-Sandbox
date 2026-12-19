@@ -147,9 +147,6 @@ function ResultsHistoryContent() {
               const enabledAssessments = getEnabledAssessmentIds(entry.payload);
               const enabledOptional = new Set(entry.payload.enabledOptional ?? []);
               const strengthsSummary = (entry.payload.careerStrengths ?? []).join(", ") || "—";
-              const bigFiveSummary = entry.payload.bigFive
-                ? `O:${entry.payload.bigFive.O} C:${entry.payload.bigFive.C} E:${entry.payload.bigFive.E} A:${entry.payload.bigFive.A} N:${entry.payload.bigFive.N}`
-                : "—";
               const zodiacSummary =
                 entry.payload.zodiacAnimal || entry.payload.zodiacElement
                   ? `${entry.payload.zodiacAnimal || "—"} — ${entry.payload.zodiacElement || "—"}`
@@ -274,9 +271,6 @@ function ResultsHistoryContent() {
                               }
                             />
                           )}
-                          {enabledAssessments.has("ennea") && <InputChip label="Enneagram" value={entry.payload.enneagramType || "—"} />}
-                          {enabledAssessments.has("disc") && <InputChip label="DiSC" value={entry.payload.discStyle || "—"} />}
-                          {enabledAssessments.has("bigfive") && <InputChip label="Big Five" value={bigFiveSummary} />}
                           {enabledAssessments.has("zodiac") && <InputChip label="Chinese Zodiac" value={zodiacSummary} />}
                           {enabledAssessments.has("astro") && <InputChip label="Astrology" value={entry.payload.sunSign || "—"} />}
                           {enabledAssessments.has("strengths") && <InputChip label="Strengths" value={strengthsSummary} />}
@@ -302,9 +296,6 @@ function ResultsHistoryContent() {
                           )}
                           {enabledOptional.has("demoGender") && entry.payload.gender && (
                             <InputChip label="Gender" value={entry.payload.gender} />
-                          )}
-                          {enabledOptional.has("demoRace") && entry.payload.race && (
-                            <InputChip label="Race / Ethnicity" value={entry.payload.race} />
                           )}
                         </div>
                       </div>
