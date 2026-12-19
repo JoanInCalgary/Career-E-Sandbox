@@ -12,12 +12,7 @@ export interface FullAssessmentPayload {
   variant: "A" | "T" | "";
   // Strengths (any number picked from CAREER_STRENGTHS)
   careerStrengths: string[];
-  // Big Five (0-100 each)
-  bigFive: { O: number; C: number; E: number; A: number; N: number };
-  // Enneagram
-  enneagramType: string;
-  // DiSC
-  discStyle: string;
+ 
   // Chinese Zodiac
   zodiacAnimal: string;
   zodiacElement: string;
@@ -30,7 +25,6 @@ export interface FullAssessmentPayload {
   taskDislikes: string[];
   ageRange: string;
   gender: string;
-  race: string;
   /** Which optional field blocks are enabled by the user */
   enabledOptional: string[];
   /**
@@ -71,9 +65,6 @@ export function countFilledAssessments(payload: FullAssessmentPayload): number {
   let count = 0;
   if (enabled.has("mbti") && payload.mbtiType) count++;
   if (enabled.has("strengths") && (payload.careerStrengths?.length ?? 0) > 0) count++;
-  if (enabled.has("bigfive")) count++;
-  if (enabled.has("ennea") && payload.enneagramType) count++;
-  if (enabled.has("disc") && payload.discStyle) count++;
   if (enabled.has("zodiac") && (payload.zodiacAnimal || payload.zodiacElement)) count++;
   if (enabled.has("astro") && payload.sunSign) count++;
 
