@@ -26,29 +26,7 @@ export const ASSESSMENT_HELP: Record<string, AssessmentHelp> = {
       "Selecting a handful of strengths usually gives sharper matches than selecting all of them.",
     ],
   },
-  bigfive: {
-    description:
-      "The Big Five (OCEAN) model measures personality across five continuous traits. It is the most widely validated framework in academic psychology.",
-    providerUrl: "https://ipip.ori.org/",
-    providerLabel: "IPIP (International Personality Item Pool)",
-    goodToKnow: [
-      "High Openness → creative, exploratory careers. Low Openness → structured, routine-oriented roles.",
-      "High Conscientiousness → detail-oriented, process-driven work. Low → flexible, improvisational environments.",
-      "High Extraversion → people-facing roles. Low → independent, low-interaction work.",
-      "High Agreeableness → collaborative, service-oriented paths. Low → competitive, direct environments.",
-      "High Neuroticism → may prefer stable, predictable roles. Low → high-pressure, fast-paced settings.",
-    ],
-  },
-  ennea: {
-    description:
-      "The Enneagram maps nine motivational types based on core fears, desires, and growth paths. It reveals why you do what you do, not just how.",
-    providerUrl: "https://www.enneagraminstitute.com/",
-    providerLabel: "Enneagram Institute",
-    goodToKnow: [
-      "Type 5 (Investigator) aligns with research-heavy, knowledge-intensive careers.",
-      "Type 3 (Achiever) thrives in goal-driven, performance-measured environments.",
-    ],
-  },
+
   marketer: {
     description:
       "Conscious Marketer Archetypes draw from Jungian brand archetypes to reveal how you naturally communicate values and connect with audiences.",
@@ -59,16 +37,7 @@ export const ASSESSMENT_HELP: Record<string, AssessmentHelp> = {
       "Creator archetypes align with design, innovation, and product development paths.",
     ],
   },
-  disc: {
-    description:
-      "DiSC measures behavioral style across Dominance, Influence, Steadiness, and Conscientiousness. It's how you respond to workplace challenges and collaboration.",
-    providerUrl: "https://www.discprofile.com/what-is-disc",
-    providerLabel: "DiSC Profile",
-    goodToKnow: [
-      "Dominance (D) → leadership, entrepreneurship, high-stakes decision roles.",
-      "Conscientiousness (C) → quality assurance, compliance, precision-driven work.",
-    ],
-  },
+
   zodiac: {
     description:
       "The Chinese Zodiac assigns an animal and element based on birth year, used here as a supplementary cultural lens on personality tendencies.",
