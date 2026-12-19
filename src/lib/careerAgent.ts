@@ -66,7 +66,7 @@ function buildSystemPrompt(): string {
 ## Output Schema
 {
   "confidencePercent": <integer 60-98>,
-  "activeVariables": "<short summary of key inputs used, e.g. MBTI: INTJ-A, Strengths: Teaching, Big Five: High-O/Low-E>",
+  "activeVariables": "<short summary of key inputs used, e.g. MBTI: INTJ-A, Strengths: Teaching, Astrology: Virgo>",
   "recommended": [
     {
       "id": "<slug string, e.g. rec-1>",
@@ -138,21 +138,6 @@ function buildUserPrompt(payload: FullAssessmentPayload): string {
     lines.push(`- ${filledStrengths.join(", ")}`);
   }
 
-  if (enabledAssessments.has("bigfive")) {
-    const { O, C, E, A, N } = payload.bigFive;
-    lines.push(
-      `\n### Big Five Model (0–100 scale)\n- Openness: ${O}\n- Conscientiousness: ${C}\n- Extraversion: ${E}\n- Agreeableness: ${A}\n- Neuroticism: ${N}`
-    );
-  }
-
-  if (enabledAssessments.has("ennea") && payload.enneagramType) {
-    lines.push(`\n### Enneagram\n- Type: ${payload.enneagramType}`);
-  }
-
-  if (enabledAssessments.has("disc") && payload.discStyle) {
-    lines.push(`\n### DiSC\n- Primary Style: ${payload.discStyle}`);
-  }
-
   if (enabledAssessments.has("zodiac") && (payload.zodiacAnimal || payload.zodiacElement)) {
     lines.push(`\n### Chinese Zodiac (Educational)`);
     if (payload.zodiacAnimal) lines.push(`- Animal: ${payload.zodiacAnimal}`);
@@ -172,8 +157,7 @@ function buildUserPrompt(payload: FullAssessmentPayload): string {
     optionals.has("targetEdu") ||
     (optionals.has("taskDislikes") && filledDislikes.length > 0) ||
     (optionals.has("demoAge") && !!payload.ageRange) ||
-    (optionals.has("demoGender") && !!payload.gender) ||
-    (optionals.has("demoRace") && !!payload.race);
+    (optionals.has("demoGender") && !!payload.gender);
 
   if (hasPreferences) {
     lines.push(`\n### Preferences`);
@@ -187,7 +171,6 @@ function buildUserPrompt(payload: FullAssessmentPayload): string {
     // explicitly opted them into matching via the optional toggles above.
     if (optionals.has("demoAge") && payload.ageRange) lines.push(`- Age Range: ${payload.ageRange}`);
     if (optionals.has("demoGender") && payload.gender) lines.push(`- Gender: ${payload.gender}`);
-    if (optionals.has("demoRace") && payload.race) lines.push(`- Race / Ethnicity: ${payload.race}`);
   }
 
   lines.push(
