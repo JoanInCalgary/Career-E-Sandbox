@@ -24,7 +24,7 @@ export interface PersonalityProfile {
   /**
    * Which optional preference fields the user has actually opted into (ids:
    * "workEnv", "orgStructure", "targetEdu", "taskDislikes", "demoAge",
-   * "demoGender", "demoRace"). workEnv/orgStructure/targetEduIndex always
+   * "demoGender"). workEnv/orgStructure/targetEduIndex always
    * hold *something* so the picker UI has a starting position, but that
    * value should only be treated as a real preference — shown on the
    * Dashboard, sent to the AI agent — when its id is present here. Without
@@ -33,7 +33,7 @@ export interface PersonalityProfile {
    */
   optionalEnabled: string[];
   /**
-   * Which assessment frameworks (mbti, bigfive, ennea, disc, zodiac, astro
+   * Which assessment frameworks (mbti, zodiac, astro
    * str) the user has switched on, persisted the same way as
    * optionalEnabled so a user's toggles survive across sessions/windows
    * instead of resetting to "everything checked" on every load.
