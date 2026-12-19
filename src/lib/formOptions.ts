@@ -9,29 +9,10 @@ export const CAREER_STRENGTHS = [
   "Collaborating", "Serving customers", "Translating", "Decision-making", "Multitasking",
 ] as const;
 
-export const ENNEAGRAM_OPTIONS = [
-  { value: "1", label: "Type 1 — Reformer" },
-  { value: "2", label: "Type 2 — Helper" },
-  { value: "3", label: "Type 3 — Achiever" },
-  { value: "4", label: "Type 4 — Individualist" },
-  { value: "5", label: "Type 5 — Investigator" },
-  { value: "6", label: "Type 6 — Loyalist" },
-  { value: "7", label: "Type 7 — Enthusiast" },
-  { value: "8", label: "Type 8 — Challenger" },
-  { value: "9", label: "Type 9 — Peacemaker" },
-];
-
 export const MARKETER_ARCHETYPES = [
   "Hero", "Sage", "Magician", "Ruler", "Innocent",
   "Explorer", "Creator", "Caregiver", "Jester", "Lover", "Outlaw", "Everyman",
 ].map((s) => ({ value: s, label: s }));
-
-export const DISC_STYLES = [
-  { value: "D", label: "Dominance (D)" },
-  { value: "I", label: "Influence (I)" },
-  { value: "S", label: "Steadiness (S)" },
-  { value: "C", label: "Conscientiousness (C)" },
-];
 
 export const ZODIAC_ANIMALS = [
   "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
@@ -81,18 +62,6 @@ export const GENDER_OPTIONS = [
   "Man", "Woman", "Non-binary", "Prefer not to say",
 ].map((s) => ({ value: s, label: s }));
 
-export const RACE_OPTIONS = [
-  "Asian",
-  "Black / African American",
-  "Hispanic / Latino",
-  "Indigenous / Native American",
-  "Middle Eastern / North African",
-  "Pacific Islander",
-  "White",
-  "Multiracial",
-  "Prefer not to say",
-].map((s) => ({ value: s, label: s }));
-
 /** Every assessment framework offered — all enabled by default, but each can
  * be individually switched off so users have full sandbox freedom over what
  * feeds into their matches. Shared by AssessmentForm (UI toggles),
@@ -100,9 +69,6 @@ export const RACE_OPTIONS = [
  * three agree on the full set and its default "everything on" state. */
 export const ASSESSMENT_IDS = [
   "mbti",
-  "bigfive",
-  "ennea",
-  "disc",
   "zodiac",
   "astro",
   "strengths",
