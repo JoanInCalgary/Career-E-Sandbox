@@ -20,8 +20,8 @@ export default function TermsPage() {
 
         <div className="rounded-xl border border-[#E8E8E8] bg-[#F5F5F5] px-5 py-4 mb-10">
           <p className="text-sm text-[#555555] leading-relaxed">
-            Career-E-Sandbox by Myrimaven Publishing is an education prototype, not a commercial
-            product. These Terms are a plain-language draft covering how the platform is meant to be
+            Career-E-Sandbox by Myrimaven Publishing is an early-stage beta education prototype, not a commercial
+            product. The system is operating in a live testing environment to evaluate technical and model efficiency. These Terms are a plain-language draft covering how the platform is meant to be
             used while it remains in this phase; they are not a substitute for advice from a licensed
             attorney, and should be reviewed by one before any public or institutional launch.
           </p>
