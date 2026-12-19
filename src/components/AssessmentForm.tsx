@@ -8,12 +8,9 @@ import {
   AGE_RANGES,
   ASSESSMENT_IDS,
   CAREER_STRENGTHS,
-  DISC_STYLES,
   EDU_TARGET_LABELS,
-  ENNEAGRAM_OPTIONS,
   GENDER_OPTIONS,
   ORG_OPTIONS,
-  RACE_OPTIONS,
   SUN_SIGNS,
   TASK_DISLIKE_OPTIONS,
   WORK_ENV_OPTIONS,
@@ -124,47 +121,6 @@ export function PillGroup<T extends string>({
           {o}
         </button>
       ))}
-    </div>
-  );
-}
-
-export function BigFiveSlider({
-  label, value, onChange, traitKey,
-}: {
-  label: string;
-  value: number;
-  onChange: (v: number) => void;
-  traitKey?: string;
-}) {
-  const descriptor = value <= 33 ? "Low" : value <= 66 ? "Moderate" : "High";
-  const traitTips: Record<string, { low: string; high: string }> = {
-    Openness: { low: "Prefers routine and practical tasks.", high: "Seeks creative, exploratory roles." },
-    Conscientiousness: { low: "Thrives in flexible, spontaneous settings.", high: "Excels in structured, detail-oriented work." },
-    Extraversion: { low: "Best suited to independent, low-interaction roles.", high: "Energized by team-facing, social environments." },
-    Agreeableness: { low: "Comfortable in competitive, direct cultures.", high: "Fits collaborative, service-oriented teams." },
-    Neuroticism: { low: "Handles high-pressure environments well.", high: "May prefer stable, predictable work settings." },
-  };
-  const tip = traitKey ? traitTips[traitKey] : null;
-  const activeTip = value <= 50 ? tip?.low : tip?.high;
-
-  return (
-    <div>
-      <div className="flex items-center justify-between mb-1.5">
-        <span className="text-sm text-[#111111]">{label}</span>
-        <span className="text-xs font-bold text-[#FF5500] w-20 text-right">{descriptor} ({value})</span>
-      </div>
-      <input
-        type="range" min="0" max="100" value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[#FF5500] cursor-pointer"
-      />
-      <div className="flex justify-between mt-0.5">
-        <span className="text-[9px] text-[#888888]">Low</span>
-        <span className="text-[9px] text-[#888888]">High</span>
-      </div>
-      {activeTip && (
-        <p className="text-[10px] text-[#888888] mt-1.5 italic">Good to know: {activeTip}</p>
-      )}
     </div>
   );
 }
@@ -401,9 +357,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
   const [mbtiType, setMbtiType] = useState(DEFAULT_PERSONALITY_PROFILE.mbtiType);
   const [variant, setVariant] = useState<"A" | "T" | "">(DEFAULT_PERSONALITY_PROFILE.variant);
   const [careerStrengths, setCareerStrengths] = useState<string[]>(DEFAULT_PERSONALITY_PROFILE.careerStrengths);
-  const [bigFive, setBigFive] = useState(DEFAULT_PERSONALITY_PROFILE.bigFive);
-  const [enneagramType, setEnneagramType] = useState(DEFAULT_PERSONALITY_PROFILE.enneagramType);
-  const [discStyle, setDiscStyle] = useState(DEFAULT_PERSONALITY_PROFILE.discStyle);
   const [zodiacAnimal, setZodiacAnimal] = useState(DEFAULT_PERSONALITY_PROFILE.zodiacAnimal);
   const [zodiacElement, setZodiacElement] = useState(DEFAULT_PERSONALITY_PROFILE.zodiacElement);
   const [sunSign, setSunSign] = useState(DEFAULT_PERSONALITY_PROFILE.sunSign);
@@ -415,7 +368,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
   );
   const [ageRange, setAgeRange] = useState(DEFAULT_PERSONALITY_PROFILE.ageRange);
   const [gender, setGender] = useState(DEFAULT_PERSONALITY_PROFILE.gender);
-  const [race, setRace] = useState(DEFAULT_PERSONALITY_PROFILE.race);
 
   const onValuesChangeRef = useRef(onValuesChange);
   onValuesChangeRef.current = onValuesChange;
@@ -449,9 +401,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
     setMbtiType(stored.mbtiType);
     setVariant(stored.variant);
     setCareerStrengths(stored.careerStrengths ?? []);
-    setBigFive(stored.bigFive);
-    setEnneagramType(stored.enneagramType);
-    setDiscStyle(stored.discStyle);
     setZodiacAnimal(stored.zodiacAnimal);
     setZodiacElement(stored.zodiacElement);
     setSunSign(stored.sunSign);
@@ -461,7 +410,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
     setTaskDislikes(new Set(stored.taskDislikes));
     setAgeRange(stored.ageRange ?? "");
     setGender(stored.gender ?? "");
-    setRace(stored.race ?? "");
     setEnabledOptional(new Set(stored.optionalEnabled ?? []));
     // Restore which assessment frameworks were toggled on/off last time,
     // same as optionalEnabled above — falls back to "everything on" for
@@ -476,9 +424,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
       mbtiType,
       variant,
       careerStrengths,
-      bigFive,
-      enneagramType,
-      discStyle,
       zodiacAnimal,
       zodiacElement,
       sunSign,
@@ -488,7 +433,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
       taskDislikes: Array.from(taskDislikes),
       ageRange,
       gender,
-      race,
       optionalEnabled: Array.from(enabledOptional),
       enabledAssessments: Array.from(enabledAssessments),
     });
@@ -497,9 +441,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
     mbtiType,
     variant,
     careerStrengths,
-    bigFive,
-    enneagramType,
-    discStyle,
     zodiacAnimal,
     zodiacElement,
     sunSign,
@@ -509,7 +450,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
     taskDislikes,
     ageRange,
     gender,
-    race,
     enabledOptional,
     enabledAssessments,
   ]);
@@ -526,10 +466,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
     setCareerStrengths((prev) =>
       prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]
     );
-  }
-
-  function setBigFiveTrait(trait: keyof typeof bigFive, v: number) {
-    setBigFive((prev) => ({ ...prev, [trait]: v }));
   }
 
   function toggleOptional(id: string) {
@@ -566,9 +502,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
       mbtiType,
       variant,
       careerStrengths,
-      bigFive,
-      enneagramType,
-      discStyle,
       zodiacAnimal,
       zodiacElement,
       sunSign,
@@ -578,7 +511,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
       taskDislikes: Array.from(taskDislikes),
       ageRange,
       gender,
-      race,
       enabledOptional: Array.from(enabledOptional),
       enabledAssessments: Array.from(enabledAssessments),
     };
@@ -640,16 +572,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
         })}
       </div>
     </div>
-  );
-
-  const bigFiveFields = (
-    <>
-      <BigFiveSlider label="Openness" traitKey="Openness" value={bigFive.O} onChange={(v) => setBigFiveTrait("O", v)} />
-      <BigFiveSlider label="Conscientiousness" traitKey="Conscientiousness" value={bigFive.C} onChange={(v) => setBigFiveTrait("C", v)} />
-      <BigFiveSlider label="Extraversion" traitKey="Extraversion" value={bigFive.E} onChange={(v) => setBigFiveTrait("E", v)} />
-      <BigFiveSlider label="Agreeableness" traitKey="Agreeableness" value={bigFive.A} onChange={(v) => setBigFiveTrait("A", v)} />
-      <BigFiveSlider label="Neuroticism" traitKey="Neuroticism" value={bigFive.N} onChange={(v) => setBigFiveTrait("N", v)} />
-    </>
   );
 
   const additionalInfoContent = (
@@ -728,14 +650,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
         <StyledSelect value={gender} onChange={setGender} options={GENDER_OPTIONS} placeholder="Select..." />
       </OptionalFieldBlock>
 
-      <OptionalFieldBlock
-        label="Race / Ethnicity"
-        description="Optional demographic input, if you choose to share."
-        enabled={enabledOptional.has("demoRace")}
-        onToggle={() => toggleOptional("demoRace")}
-      >
-        <StyledSelect value={race} onChange={setRace} options={RACE_OPTIONS} placeholder="Select..." />
-      </OptionalFieldBlock>
     </div>
   );
 
@@ -786,9 +700,6 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
     const assessmentCards = [
       { id: "mbti", title: "Myers-Briggs (MBTI)", helpKey: "mbti" as const, content: mbtiFields },
       { id: "strengths", title: "Strengths", helpKey: "strengths" as const, content: strengthsFields },
-      { id: "bigfive", title: "Big Five Model", helpKey: "bigfive" as const, content: bigFiveFields },
-      { id: "ennea", title: "Enneagram", helpKey: "ennea" as const, content: <div><FieldLabel>Core Type</FieldLabel><StyledSelect value={enneagramType} onChange={setEnneagramType} options={ENNEAGRAM_OPTIONS} placeholder="Select type..." /></div> },
-      { id: "disc", title: "DiSC Assessment", helpKey: "disc" as const, content: <div><FieldLabel>Primary Style</FieldLabel><StyledSelect value={discStyle} onChange={setDiscStyle} options={DISC_STYLES} placeholder="Select style..." /></div> },
       { id: "zodiac", title: "Chinese Zodiac", helpKey: "zodiac" as const, content: <><div><FieldLabel>Animal</FieldLabel><StyledSelect value={zodiacAnimal} onChange={setZodiacAnimal} options={ZODIAC_ANIMALS} placeholder="Select animal..." /></div><div><FieldLabel>Element</FieldLabel><StyledSelect value={zodiacElement} onChange={setZodiacElement} options={ZODIAC_ELEMENTS} placeholder="Select element..." /></div></> },
       { id: "astro", title: "Astrology", helpKey: "astro" as const, content: <div><FieldLabel>Sun Sign</FieldLabel><StyledSelect value={sunSign} onChange={setSunSign} options={SUN_SIGNS} placeholder="Select sign..." /></div> },
     ].sort((a, b) =>
@@ -890,16 +801,9 @@ const AssessmentForm = forwardRef<AssessmentFormHandle, AssessmentFormProps>(fun
             <AccordionSection title="Astrology" isOpen={openSections.has("astro")} onToggle={() => toggleSection("astro")} helpKey="astro" compact enabled={enabledAssessments.has("astro")} onToggleEnabled={() => toggleAssessment("astro")}>
               <div><FieldLabel>Sun Sign</FieldLabel><StyledSelect value={sunSign} onChange={setSunSign} options={SUN_SIGNS} placeholder="Select sign..." /></div>
             </AccordionSection>
-            <AccordionSection title="Big Five Model" isOpen={openSections.has("bigfive")} onToggle={() => toggleSection("bigfive")} helpKey="bigfive" compact enabled={enabledAssessments.has("bigfive")} onToggleEnabled={() => toggleAssessment("bigfive")}>{bigFiveFields}</AccordionSection>
             <AccordionSection title="Chinese Zodiac" isOpen={openSections.has("zodiac")} onToggle={() => toggleSection("zodiac")} helpKey="zodiac" compact enabled={enabledAssessments.has("zodiac")} onToggleEnabled={() => toggleAssessment("zodiac")}>
               <div><FieldLabel>Animal</FieldLabel><StyledSelect value={zodiacAnimal} onChange={setZodiacAnimal} options={ZODIAC_ANIMALS} placeholder="Select animal..." /></div>
               <div><FieldLabel>Element</FieldLabel><StyledSelect value={zodiacElement} onChange={setZodiacElement} options={ZODIAC_ELEMENTS} placeholder="Select element..." /></div>
-            </AccordionSection>
-            <AccordionSection title="DiSC Assessment" isOpen={openSections.has("disc")} onToggle={() => toggleSection("disc")} helpKey="disc" compact enabled={enabledAssessments.has("disc")} onToggleEnabled={() => toggleAssessment("disc")}>
-              <div><FieldLabel>Primary Style</FieldLabel><StyledSelect value={discStyle} onChange={setDiscStyle} options={DISC_STYLES} placeholder="Select style..." /></div>
-            </AccordionSection>
-            <AccordionSection title="Enneagram" isOpen={openSections.has("ennea")} onToggle={() => toggleSection("ennea")} helpKey="ennea" compact enabled={enabledAssessments.has("ennea")} onToggleEnabled={() => toggleAssessment("ennea")}>
-              <div><FieldLabel>Core Type</FieldLabel><StyledSelect value={enneagramType} onChange={setEnneagramType} options={ENNEAGRAM_OPTIONS} placeholder="Select type..." /></div>
             </AccordionSection>
             <AccordionSection title="Myers-Briggs (MBTI)" isOpen={openSections.has("mbti")} onToggle={() => toggleSection("mbti")} helpKey="mbti" compact enabled={enabledAssessments.has("mbti")} onToggleEnabled={() => toggleAssessment("mbti")}>{mbtiFields}</AccordionSection>
                         <AccordionSection title="Strengths" isOpen={openSections.has("strengths")} onToggle={() => toggleSection("strengths")} helpKey="strengths" compact enabled={enabledAssessments.has("strengths")} onToggleEnabled={() => toggleAssessment("strengths")}>{strengthsFields}</AccordionSection>
