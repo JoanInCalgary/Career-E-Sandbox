@@ -28,8 +28,8 @@ const HOW_IT_WORKS = [
   {
     step: "01",
     icon: <IconBrain />,
-    title: "Input Your Results",
-    body: "Plug in your scores from personality tests you've already taken — MBTI, Big Five, Enneagram, and more. No need to redo them.",
+    title: "Input Your Preferences",
+    body: "Plug in your preferences — MBTI, Astrology, Chinese Zodiac, and more. No need to redo tests you've already taken.",
   },
   {
     step: "02",
@@ -47,11 +47,8 @@ const HOW_IT_WORKS = [
 
 const FRAMEWORKS = [
   { name: "Astrology",          category: "Celestial Influence", descriptor: "Sun-sign archetypes as an astrological lens.",           index: "01" },
-  { name: "Big Five Model",     category: "Trait Psychology",    descriptor: "OCEAN: the gold standard in personality science.",        index: "02" },
-  { name: "Chinese Zodiac",     category: "Eastern Framework",   descriptor: "12-animal cycle with 5-element elemental modifiers.",    index: "03" },
-  { name: "DiSC Assessment",    category: "Behavioral Style",    descriptor: "Dominance, Influence, Steadiness, Conscientiousness.",   index: "05" },
-  { name: "Enneagram",          category: "Motivational Type",   descriptor: "9 types mapping core fears, desires, and growth paths.", index: "06" },
-  { name: "Myers-Briggs (MBTI)",category: "Personality Type",    descriptor: "16 cognitive preference types across 4 dichotomies.",    index: "07" },
+  { name: "Chinese Zodiac",     category: "Eastern Framework",   descriptor: "12-animal cycle with 5-element elemental modifiers.",    index: "02" },
+  { name: "Myers-Briggs (MBTI)",category: "Personality Type",    descriptor: "16 cognitive preference types across 4 dichotomies.",    index: "03" },
 ];
 
 const RESULTS_CALLOUTS = [
@@ -243,10 +240,10 @@ export default function LandingPage() {
               Supported frameworks
             </p>
             <h2 className="text-3xl md:text-4xl text-[#111111] mb-4">
-              6 ways to understand yourself
+              Multiple ways to understand yourself
             </h2>
             <p className="text-base text-[#555555] max-w-xl mx-auto">
-              Already have results from one of these? Plug them in. Use as many or as few as you like.
+              Already know your personality types? Plug them in. Use as many or as few as you like.
             </p>
           </div>
 
