@@ -22,9 +22,7 @@ function payloadToPersonality(
     mbtiType: payload.mbtiType ?? "",
     variant: (payload.variant as PersonalityProfile["variant"]) ?? "",
     careerStrengths: payload.careerStrengths ?? [],
-    bigFive: payload.bigFive ?? { O: 50, C: 50, E: 50, A: 50, N: 50 },
-    enneagramType: payload.enneagramType ?? "",
-    discStyle: payload.discStyle ?? "",
+
     zodiacAnimal: payload.zodiacAnimal ?? "",
     zodiacElement: payload.zodiacElement ?? "",
     sunSign: payload.sunSign ?? "",
@@ -34,7 +32,6 @@ function payloadToPersonality(
     taskDislikes: payload.taskDislikes ?? [],
     ageRange: payload.ageRange ?? "",
     gender: payload.gender ?? "",
-    race: payload.race ?? "",
     optionalEnabled:
       "optionalEnabled" in payload
         ? payload.optionalEnabled ?? []
