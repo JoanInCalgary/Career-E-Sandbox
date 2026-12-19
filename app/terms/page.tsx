@@ -2,7 +2,7 @@
 
 import LandingNav from "@/src/components/LandingNav";
 
-const LAST_UPDATED = "July 26, 2026";
+const LAST_UPDATED = "December 19, 2026";
 
 export default function TermsPage() {
   return (
@@ -40,8 +40,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-bold text-[#111111] mb-2">2. What the Platform Is</h2>
             <p>
               Career-E-Sandbox is an educational tool that combines inputs from personality and
-              preference frameworks, including MBTI, Big Five, self-identified strengths, Enneagram,
-              DiSC, Chinese Zodiac, and Astrology, to generate exploratory career path suggestions. It is
+              preference frameworks, including Astrology, Chinese Zodiac, MBTI, and self-identified strengths, to generate exploratory career path suggestions. It is
               built primarily for adults exploring career or program decisions, and
               educators supporting that exploration.
             </p>
