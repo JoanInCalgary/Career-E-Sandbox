@@ -367,15 +367,8 @@ export default function CareerDetailPage() {
                     const enabledAssessments = getEnabledAssessmentIds(payload);
                     const assessmentChips = [
                       { id: "mbti", label: "MBTI", value: payload.mbtiType ? `${payload.mbtiType}${payload.variant ? `-${payload.variant}` : ""}` : "—" },
-                      { id: "ennea", label: "Enneagram", value: payload.enneagramType || "—" },
-                      { id: "disc", label: "DiSC", value: payload.discStyle || "—" },
                       { id: "astro", label: "Sun Sign", value: payload.sunSign || "—" },
                       { id: "zodiac", label: "Chinese Zodiac", value: [payload.zodiacAnimal, payload.zodiacElement].filter(Boolean).join(" / ") || "—" },
-                      {
-                        id: "bigfive",
-                        label: "Big Five",
-                        value: `O:${payload.bigFive.O} C:${payload.bigFive.C} E:${payload.bigFive.E} A:${payload.bigFive.A} N:${payload.bigFive.N}`,
-                      },
                       { id: "strengths", label: "Strengths", value: (payload.careerStrengths ?? []).join(", ") || "—" },
                     ].filter((chip) => enabledAssessments.has(chip.id));
 
@@ -404,7 +397,6 @@ export default function CareerDetailPage() {
                       },
                       optionals.has("demoAge") && payload.ageRange && { label: "Age Range", value: payload.ageRange },
                       optionals.has("demoGender") && payload.gender && { label: "Gender", value: payload.gender },
-                      optionals.has("demoRace") && payload.race && { label: "Race / Ethnicity", value: payload.race },
                     ].filter(Boolean) as { label: string; value: string }[];
 
                     if (prefs.length === 0) return null;
