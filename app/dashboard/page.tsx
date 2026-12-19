@@ -21,7 +21,6 @@ import AppNav from "@/src/components/AppNav";
 import {
   StyledSelect,
   PillGroup,
-  BigFiveSlider,
   FieldLabel,
 } from "@/src/components/AssessmentForm";
 import { useAuth } from "@/src/components/AuthProvider";
@@ -32,12 +31,9 @@ import { getFavourites, removeFavourite, type FavouriteCareer } from "@/src/lib/
 import {
   AGE_RANGES,
   CAREER_STRENGTHS,
-  DISC_STYLES,
   EDU_TARGET_LABELS,
-  ENNEAGRAM_OPTIONS,
   GENDER_OPTIONS,
   ORG_OPTIONS,
-  RACE_OPTIONS,
   SUN_SIGNS,
   TASK_DISLIKE_OPTIONS,
   WORK_ENV_OPTIONS,
@@ -365,10 +361,6 @@ function DashboardContent() {
     });
   }
 
-  function updateDraftBigFive(trait: keyof PersonalityProfile["bigFive"], v: number) {
-    setDraftProfile((prev) => ({ ...prev, bigFive: { ...prev.bigFive, [trait]: v } }));
-  }
-
   function toggleDraftOptional(id: string) {
     setDraftProfile((prev) => {
       const enabled = new Set(prev.optionalEnabled ?? []);
@@ -392,7 +384,6 @@ function DashboardContent() {
   const showProfileEmptyState = profileReady && !hasCompletedSearch;
 
   const mbtiDisplay = `${profile.mbtiType}${profile.variant ? `-${profile.variant}` : ""}`;
-  const bigFiveDisplay = `O:${profile.bigFive.O} C:${profile.bigFive.C} E:${profile.bigFive.E} A:${profile.bigFive.A} N:${profile.bigFive.N}`;
   const strengthsDisplay = (profile.careerStrengths ?? []).join(" · ") || "—";
   const zodiacDisplay = `${profile.zodiacAnimal || "—"} — ${profile.zodiacElement || "—"}`;
   const optionalEnabled = new Set(profile.optionalEnabled ?? []);
@@ -407,7 +398,6 @@ function DashboardContent() {
       : "Not set";
   const ageRangeDisplay = optionalEnabled.has("demoAge") && profile.ageRange ? profile.ageRange : "Not set";
   const genderDisplay = optionalEnabled.has("demoGender") && profile.gender ? profile.gender : "Not set";
-  const raceDisplay = optionalEnabled.has("demoRace") && profile.race ? profile.race : "Not set";
 
   return (
     <div className="min-h-screen bg-cream">
@@ -484,9 +474,6 @@ function DashboardContent() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
                   {[
                     { label: "MBTI", value: mbtiDisplay },
-                    { label: "Enneagram", value: profile.enneagramType || "—" },
-                    { label: "DiSC", value: profile.discStyle || "—" },
-                    { label: "Big Five", value: bigFiveDisplay },
                     { label: "Chinese Zodiac", value: zodiacDisplay },
                     { label: "Astrology", value: profile.sunSign || "—" },
                     { label: "Strengths", value: strengthsDisplay },
@@ -508,7 +495,6 @@ function DashboardContent() {
                     { label: "Org Structure", value: orgStructureDisplay },
                     { label: "Age Range", value: ageRangeDisplay },
                     { label: "Gender", value: genderDisplay },
-                    { label: "Race / Ethnicity", value: raceDisplay },
                   ].map(({ label, value }) => (
                     <div key={label} className="rounded-lg border border-[#E8E8E8] bg-[#F5F5F5] px-2.5 py-1.5">
                       <p className="text-[8px] font-bold text-[#888888] uppercase tracking-widest mb-0.5">{label}</p>
@@ -537,24 +523,6 @@ function DashboardContent() {
                       onChange={(v) => updateDraft("mbtiType", v)}
                       options={mbtiOptions.map((o) => ({ value: o.type, label: o.label }))}
                       placeholder="Clear selection"
-                    />
-                  </div>
-                  <div>
-                    <FieldLabel>Enneagram</FieldLabel>
-                    <StyledSelect
-                      value={draftProfile.enneagramType}
-                      onChange={(v) => updateDraft("enneagramType", v)}
-                      options={ENNEAGRAM_OPTIONS}
-                      placeholder="Select..."
-                    />
-                  </div>
-                  <div>
-                    <FieldLabel>DiSC Style</FieldLabel>
-                    <StyledSelect
-                      value={draftProfile.discStyle}
-                      onChange={(v) => updateDraft("discStyle", v)}
-                      options={DISC_STYLES}
-                      placeholder="Select..."
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -605,41 +573,7 @@ function DashboardContent() {
                   </div>
                 </div>
 
-                <div className="mt-4">
-                  <FieldLabel>Big Five Model</FieldLabel>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                    <BigFiveSlider
-                      label="Openness"
-                      traitKey="Openness"
-                      value={draftProfile.bigFive.O}
-                      onChange={(v) => updateDraftBigFive("O", v)}
-                    />
-                    <BigFiveSlider
-                      label="Conscientiousness"
-                      traitKey="Conscientiousness"
-                      value={draftProfile.bigFive.C}
-                      onChange={(v) => updateDraftBigFive("C", v)}
-                    />
-                    <BigFiveSlider
-                      label="Extraversion"
-                      traitKey="Extraversion"
-                      value={draftProfile.bigFive.E}
-                      onChange={(v) => updateDraftBigFive("E", v)}
-                    />
-                    <BigFiveSlider
-                      label="Agreeableness"
-                      traitKey="Agreeableness"
-                      value={draftProfile.bigFive.A}
-                      onChange={(v) => updateDraftBigFive("A", v)}
-                    />
-                    <BigFiveSlider
-                      label="Neuroticism"
-                      traitKey="Neuroticism"
-                      value={draftProfile.bigFive.N}
-                      onChange={(v) => updateDraftBigFive("N", v)}
-                    />
-                  </div>
-                </div>
+
               </div>
 
               {/* Preferences */}
@@ -751,21 +685,6 @@ function DashboardContent() {
                       value={draftProfile.gender}
                       onChange={(v) => updateDraft("gender", v)}
                       options={GENDER_OPTIONS}
-                      placeholder="Select..."
-                    />
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <FieldLabel>Race / Ethnicity</FieldLabel>
-                      <IncludeToggle
-                        checked={(draftProfile.optionalEnabled ?? []).includes("demoRace")}
-                        onChange={() => toggleDraftOptional("demoRace")}
-                      />
-                    </div>
-                    <StyledSelect
-                      value={draftProfile.race}
-                      onChange={(v) => updateDraft("race", v)}
-                      options={RACE_OPTIONS}
                       placeholder="Select..."
                     />
                   </div>
