@@ -29,7 +29,7 @@ const HOW_IT_WORKS = [
     step: "01",
     icon: <IconBrain />,
     title: "Enter Your Preferences",
-    body: "Plug in your inputs — MBTI, Astrology, and more. No need to redo tests you've already taken. Try one at a time or all together",
+    body: "Plug in your inputs — MBTI, Astrology, and more. No need to redo tests you've already taken. Try one at a time or all together.",
   },
   {
     step: "02",
