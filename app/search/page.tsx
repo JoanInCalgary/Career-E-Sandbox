@@ -275,8 +275,6 @@ function SearchContent() {
     const isEmpty =
       !stored.mbtiType &&
       (stored.careerStrengths?.length ?? 0) === 0 &&
-      !stored.enneagramType &&
-      !stored.discStyle &&
       !stored.zodiacAnimal &&
       !stored.zodiacElement &&
       !stored.sunSign;
