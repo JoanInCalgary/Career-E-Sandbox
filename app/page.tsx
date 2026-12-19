@@ -54,7 +54,7 @@ const FRAMEWORKS = [
 const RESULTS_CALLOUTS = [
   { title: "Pros & cons that actually mean something", body: "What will feel natural for you and what might drain you — supported by your inputs." },
   { title: "Designed with a sandbox philosophy",                   body: "Adjust any metric and regenerate instantly. Explore without ever restarting from scratch." },
-  { title: "Not a career test or a chatbot",               body: "Career E-Sandbox is a structured environment for sensemaking and career literacy" },
+  { title: "Not a career test or a chatbot",               body: "Career E-Sandbox is a structured environment for sensemaking and career literacy." },
 ];
 
 // ── Results Preview Mock ───────────────────────────────────────────────────────
@@ -275,7 +275,7 @@ export default function LandingPage() {
                 className="text-xs font-bold uppercase tracking-widest text-[#888888] mb-3"
                 style={{ fontFamily: "var(--font-mono, 'Geist Mono', monospace)" }}
               >
-                What you get
+                Our Approach
               </p>
               <h2 className="text-3xl md:text-4xl text-[#111111] mb-4">
                 Results that actually feel like you
@@ -317,9 +317,9 @@ export default function LandingPage() {
         <div className="max-w-2xl mx-auto text-center space-y-4">
           <p className="text-base font-bold text-white tracking-tight">Career-E-Sandbox</p>
           <p className="text-xs leading-relaxed max-w-md mx-auto text-[#666666]">
-            <span className="font-semibold text-[#FFFFFF]">Early-Stage Beta Disclaimer:</span>{" "}
+            <span className="font-semibold text-[#FFFFFF]">Early-Stage Beta Disclaimer:</span>{" "}<br></br>
             Career-E-Sandbox is an early-stage beta education prototype. Results are generated algorithmically and are
-            intended for education purposes only — not professional career counseling or academic
+            intended for education purposes only — not professional career, academic, or financial counseling or
             advising.
           </p>
           <div className="flex items-center justify-center gap-5">
