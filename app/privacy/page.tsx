@@ -2,7 +2,7 @@
 
 import LandingNav from "@/src/components/LandingNav";
 
-const LAST_UPDATED = "July 26, 2026";
+const LAST_UPDATED = "December 19, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -46,10 +46,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <span className="font-semibold text-[#111111]">Personality &amp; preference data:</span>{" "}
-                the assessment results and preferences you voluntarily enter (e.g. MBTI type, Big Five
-                scores, strengths, work environment preference, education level, task dislikes) and, if
-                you choose to provide them, optional demographic fields such as age range, gender, or
-                race.
+                the assessment results and preferences you voluntarily enter (e.g. MBTI type, astrological or zodiac signs, strengths, work environment preference, education level, task dislikes) and, if
+                you choose to provide them, optional demographic fields such as age range or gender.
               </li>
               <li>
                 <span className="font-semibold text-[#111111]">Usage data:</span> your saved career
