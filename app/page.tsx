@@ -28,20 +28,20 @@ const HOW_IT_WORKS = [
   {
     step: "01",
     icon: <IconBrain />,
-    title: "Input Your Preferences",
-    body: "Plug in your preferences — MBTI, Astrology, Chinese Zodiac, and more. No need to redo tests you've already taken.",
+    title: "Enter Your Preferences",
+    body: "Plug in your inputs — MBTI, Astrology, and more. No need to redo tests you've already taken. Try one at a time or all together",
   },
   {
     step: "02",
     icon: <IconSliders />,
     title: "Explore the Sandbox",
-    body: "Tweak your sliders. Toggle your preferences. See how small shifts in your personality settings change which careers rise to the top.",
+    body: "Tweak your inputs or toggle your preferences. See how small shifts in your settings change which careers rise to the top.",
   },
   {
     step: "03",
     icon: <IconSparkle />,
     title: "Discover Your Matches",
-    body: "Get a ranked list of careers tailored to your traits — with clear explanations of why each one fits (or doesn't), and real market data.",
+    body: "Get a ranked list of careers tailored to your inputs — with clear explanations of why each one fits (or doesn't).",
   },
 ];
 
@@ -52,10 +52,9 @@ const FRAMEWORKS = [
 ];
 
 const RESULTS_CALLOUTS = [
-  { title: "Personality-first explanations",      body: "Every match explains how your specific traits connect to the role — not generic job descriptions." },
-  { title: "Pros & cons that actually mean something", body: "What will feel natural for you and what might drain you — tied directly to your personality type." },
-  { title: "Real job market data",               body: "Salary ranges, growth outlook, and education requirements — informs as you explore" },
-  { title: "Sandbox controls",                   body: "Adjust any metric and regenerate instantly. Explore without ever restarting from scratch." },
+  { title: "Pros & cons that actually mean something", body: "What will feel natural for you and what might drain you — supported by your inputs." },
+  { title: "Designed with a sandbox philosophy",                   body: "Adjust any metric and regenerate instantly. Explore without ever restarting from scratch." },
+  { title: "Not a career test or a chatbot",               body: "Career E-Sandbox is a structured environment for sensemaking and career literacy" },
 ];
 
 // ── Results Preview Mock ───────────────────────────────────────────────────────
@@ -158,17 +157,17 @@ export default function LandingPage() {
             className="text-xs font-bold uppercase tracking-widest text-[#888888] mb-8"
             style={{ fontFamily: "var(--font-mono, 'Geist Mono', monospace)" }}
           >
-            Personality → Career Match
+            Productive Friction → Career Exploration
           </p>
 
           {/* Hero heading — Forum via h1 global rule */}
           <h1 className="text-4xl sm:text-5xl md:text-[3.5rem] text-[#111111] mb-6">
-            What kind of work<br />
-            actually lights you up?
+            Career E-Sandbox<br />
+            Prototype
           </h1>
 
           <p className="text-lg md:text-xl text-[#555555] leading-relaxed max-w-xl mx-auto mb-10">
-            Tell us your personality. We&apos;ll show you where you fit — then let you play with the
+            Enter your inputs, see where you fit — then play with the
             results until something clicks.
           </p>
 
@@ -283,7 +282,7 @@ export default function LandingPage() {
               </h2>
               <p className="text-base text-[#555555] leading-relaxed mb-8">
                 Your career matches come with personality-first explanations — not generic job
-                descriptions. We tell you exactly how your traits connect to each role.
+                descriptions. We tell you how your inputs connect to each role.
               </p>
 
               <div className="space-y-5 mb-8">
@@ -318,8 +317,8 @@ export default function LandingPage() {
         <div className="max-w-2xl mx-auto text-center space-y-4">
           <p className="text-base font-bold text-white tracking-tight">Career-E-Sandbox</p>
           <p className="text-xs leading-relaxed max-w-md mx-auto text-[#666666]">
-            <span className="font-semibold text-[#AAAAAA]">Beta Disclaimer:</span>{" "}
-            Career-E-Sandbox is an education prototype. Results are generated algorithmically and are
+            <span className="font-semibold text-[#FFFFFF]">Early-Stage Beta Disclaimer:</span>{" "}
+            Career-E-Sandbox is an early-stage beta education prototype. Results are generated algorithmically and are
             intended for education purposes only — not professional career counseling or academic
             advising.
           </p>
